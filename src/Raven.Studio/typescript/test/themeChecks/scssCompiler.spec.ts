@@ -1,26 +1,18 @@
 import fs from "fs";
-import os from "os";
 import path from "path";
 import { compileScss, createThemedScssRoots, disposeScssCompiler, STUDIO_DIR, toStudioPath } from "./scssCompiler";
+import { createScssProbes } from "./scssProbes";
 
-const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "scss-compiler-"));
-let probeCount = 0;
-
-function writeProbe(source: string): string {
-    probeCount += 1;
-    const file = path.join(tempDir, `probe-${probeCount}.scss`);
-    fs.writeFileSync(file, source);
-    return file;
-}
+const probes = createScssProbes();
 
 afterAll(() => {
-    fs.rmSync(tempDir, { recursive: true, force: true });
+    probes.remove();
     disposeScssCompiler();
 });
 
 describe("scssCompiler", () => {
     it("compiles with the default theme, or with a themed copy of Content/scss", () => {
-        const probe = writeProbe('@use "Content/scss/colors"; .probe { content: "#{colors.$theme}"; }');
+        const probe = probes.write('@use "Content/scss/colors"; .probe { content: "#{colors.$theme}"; }');
         const themed = createThemedScssRoots();
         try {
             expect(compileScss(probe).css).toContain('content: "default"');
@@ -32,16 +24,16 @@ describe("scssCompiler", () => {
     });
 
     it("resolves ~ and the components alias like webpack", () => {
-        const probe = writeProbe('@use "components/common/steps/Steps"; @import "~boostrap5/scss/functions";');
+        const probe = probes.write('@use "components/common/steps/Steps"; @import "~boostrap5/scss/functions";');
         expect(compileScss(probe).css).toContain(".step-bullet");
     });
 
     it("throws when a stylesheet doesn't compile", () => {
-        expect(() => compileScss(path.join(tempDir, "missing.scss"))).toThrow();
+        expect(() => compileScss(path.join(probes.dir, "missing.scss"))).toThrow();
     });
 
     it("throws when _colors.scss has no theme default to replace", () => {
-        const scssDir = path.join(tempDir, "scss");
+        const scssDir = path.join(probes.dir, "scss");
         fs.mkdirSync(scssDir);
         fs.writeFileSync(path.join(scssDir, "_colors.scss"), '$theme: "light";\n');
         expect(() => createThemedScssRoots(scssDir)).toThrow('$theme: "default" !default;');
