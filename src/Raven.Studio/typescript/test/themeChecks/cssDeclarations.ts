@@ -1,5 +1,5 @@
-import { pathToFileURL } from "url";
-import { type AtRule, type Declaration, parse, type Rule } from "postcss";
+import { fileURLToPath, pathToFileURL } from "url";
+import { type AtRule, type Declaration, parse, type Root, type Rule } from "postcss";
 import type { CompiledCss } from "./scssCompiler";
 
 export interface SourceLocation {
@@ -17,6 +17,7 @@ export interface CssDeclaration {
 
 export function collectDeclarations({ css, sourceMap, file }: CompiledCss): CssDeclaration[] {
     const root = parse(css, { from: pathToFileURL(file).href, map: { prev: sourceMap } });
+    const findSource = createSourceFinder(root);
     const declarations: CssDeclaration[] = [];
     root.walkDecls((declaration) => {
         declarations.push({
@@ -24,10 +25,31 @@ export function collectDeclarations({ css, sourceMap, file }: CompiledCss): CssD
             selectors: declaration.parent?.type === "rule" ? declaration.parent.selectors.map(collapseWhitespace) : [],
             property: declaration.prop,
             value: declaration.value,
-            source: sourceOf(declaration),
+            source: findSource(declaration),
         });
     });
     return declarations;
+}
+
+function createSourceFinder(root: Root): (declaration: Declaration) => SourceLocation | null {
+    const consumer = root.source?.input.map?.consumer();
+    const filesBySourceUrl = new Map<string, string>();
+    return (declaration) => {
+        const start = declaration.source?.start;
+        if (!consumer || !start) {
+            return null;
+        }
+        const { source, line } = consumer.originalPositionFor({ line: start.line, column: start.column - 1 });
+        if (!source?.startsWith("file:")) {
+            return null;
+        }
+        let file = filesBySourceUrl.get(source);
+        if (file === undefined) {
+            file = fileURLToPath(source);
+            filesBySourceUrl.set(source, file);
+        }
+        return { file, line };
+    };
 }
 
 function enclosingContainers(declaration: Declaration): (AtRule | Rule)[] {
@@ -42,12 +64,6 @@ function describeContainer(container: AtRule | Rule): string {
     return collapseWhitespace(
         container.type === "atrule" ? `@${container.name} ${container.params}` : container.selector
     );
-}
-
-function sourceOf(declaration: Declaration): SourceLocation | null {
-    const start = declaration.source?.start;
-    const origin = start && declaration.source?.input.origin(start.line, start.column);
-    return origin && origin.file ? { file: origin.file, line: origin.line } : null;
 }
 
 function collapseWhitespace(text: string): string {
