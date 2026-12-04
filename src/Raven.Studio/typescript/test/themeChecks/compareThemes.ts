@@ -17,8 +17,15 @@ export type ThemeComparison =
 const THEME_SCOPE_PATTERN = /\[data-theme=["']?([\w-]+)["']?\]/g;
 const THEME_TOKEN_PATTERN = /^\$([\w-]+-var)\s*:/gm;
 const TOKEN_CANDIDATE_PATTERN = /\b(?:colors|bs5variables)\.\$([\w-]+)/g;
+const COLOR_FUNCTION_CALL_PATTERN =
+    /(?<![\w.-])(?:rgba?|hsla?|mix|lighten|darken|saturate|desaturate|adjust-hue|opacify|fade-?in|transparentize|fade-?out|(?:adjust|scale|change|tint|shade|shift)-color|color-contrast|color\.[\w-]+)\s*$/;
 const BACKGROUND_PROPERTIES = new Set(["background", "background-color"]);
 const CARD_SURFACE_ADVICE = "On the page it gives the page look; for the card look, make the element a card surface.";
+
+export interface TokenHint {
+    token: string;
+    isInColorFunction: boolean;
+}
 
 export function normalizeColors(value: string): string {
     return value.replace(COLOR_PATTERN, (color) => toHex(parseColor(color)));
@@ -63,11 +70,12 @@ export function readThemeTokens(colorsSource: string): Set<string> {
     return new Set([...colorsSource.matchAll(THEME_TOKEN_PATTERN)].map(([, token]) => token));
 }
 
-export function findTokenHint(sourceLine: string, tokens: Set<string>): string | null {
-    for (const [, name] of sourceLine.matchAll(TOKEN_CANDIDATE_PATTERN)) {
+export function findTokenHint(sourceLine: string, tokens: Set<string>): TokenHint | null {
+    for (const match of sourceLine.matchAll(TOKEN_CANDIDATE_PATTERN)) {
+        const [, name] = match;
         const token = [`${name}-var`, `${name.replace(/-color$/, "")}-var`].find((candidate) => tokens.has(candidate));
         if (token) {
-            return `colors.$${token}`;
+            return { token: `colors.$${token}`, isInColorFunction: hasColorFunctionAround(sourceLine, match.index) };
         }
     }
     return null;
@@ -97,6 +105,20 @@ function findShapeDifference(asBuilt: CssDeclaration[], themed: CssDeclaration[]
         return `${asBuilt.length} declarations as built, ${themed.length} in ${theme}`;
     }
     return null;
+}
+
+function hasColorFunctionAround(sourceLine: string, index: number): boolean {
+    let closedGroups = 0;
+    for (let position = index - 1; position >= 0; position--) {
+        if (sourceLine[position] === ")") {
+            closedGroups++;
+        } else if (sourceLine[position] === "(" && closedGroups > 0) {
+            closedGroups--;
+        } else if (sourceLine[position] === "(" && COLOR_FUNCTION_CALL_PATTERN.test(sourceLine.slice(0, position))) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function themesComparedFor({ selectors }: CssDeclaration): readonly Theme[] {
@@ -136,9 +158,16 @@ function formatEntry(entries: DarkOnlyValue[], tokens: Set<string>): string[] {
             : "";
     const hint = findTokenHint(sourceLine, tokens);
     const advice = hint
-        ? [`Use ${hint}.`, ...(BACKGROUND_PROPERTIES.has(declaration.property) ? [CARD_SURFACE_ADVICE] : [])].join(" ")
+        ? adviseToken(hint, declaration.property)
         : `No -var token on this line. Per theme: ${listValuesPerTheme(declaration.value, values)}`;
     return [`${location}  ${describe(declaration)}${otherSelectors}`, `  Stuck on the Dark value. ${advice}`];
+}
+
+function adviseToken({ token, isInColorFunction }: TokenHint, property: string): string {
+    const useToken = isInColorFunction
+        ? `Use ${token} in color-mix(): Sass color functions like rgba() can't take a -var token. For N% opacity: color-mix(in srgb, ${token} N%, transparent).`
+        : `Use ${token}.`;
+    return BACKGROUND_PROPERTIES.has(property) ? `${useToken} ${CARD_SURFACE_ADVICE}` : useToken;
 }
 
 function listValuesPerTheme(darkValue: string, values: ThemeValues): string {

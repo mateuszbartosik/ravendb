@@ -83,12 +83,21 @@ describe("token hints", () => {
     });
 
     it.each([
-        ["background: colors.$panel-bg-1;", "colors.$panel-bg-1-var"],
-        ["color: bs5variables.$text-muted-color;", "colors.$text-muted-var"],
+        ["background: colors.$panel-bg-1;", { token: "colors.$panel-bg-1-var", isInColorFunction: false }],
+        ["color: bs5variables.$text-muted-color;", { token: "colors.$text-muted-var", isInColorFunction: false }],
+        ["color: rgba(colors.$text-muted-color, 0.5);", { token: "colors.$text-muted-var", isInColorFunction: true }],
+        [
+            "color: darken(bs5variables.$text-muted-color, 10%);",
+            { token: "colors.$text-muted-var", isInColorFunction: true },
+        ],
+        [
+            "color: color-mix(in srgb, colors.$text-muted-color 50%, transparent);",
+            { token: "colors.$text-muted-var", isInColorFunction: false },
+        ],
         ["color: colors.$color-4;", null],
         ["color: $active-color;", null],
     ])("hints %s", (line, hint) => {
-        expect(findTokenHint(line, TOKENS)).toBe(hint);
+        expect(findTokenHint(line, TOKENS)).toEqual(hint);
     });
 });
 
@@ -116,6 +125,17 @@ describe("formatDarkOnlyValues", () => {
                 "typescript/components/A.scss:109  .card.etl .task-icon { color: #c072ee } (and 1 more selector)",
                 "  Stuck on the Dark value. No -var token on this line. Per theme: dark #c072ee · light #c072ee · blue #c072ee · classic #cf1f5d",
             ].join("\n")
+        );
+    });
+
+    it("points a token inside a color function to color-mix()", () => {
+        const fadedText = {
+            declaration: declaration("rgba(162, 160, 176, 0.5)", { property: "color" }),
+            sourceLine: "color: rgba(colors.$text-muted-color, 0.5);",
+            values: { light: "rgba(102, 109, 138, 0.5)" },
+        };
+        expect(formatDarkOnlyValues([fadedText], TOKENS)).toContain(
+            "  Stuck on the Dark value. Use colors.$text-muted-var in color-mix(): Sass color functions like rgba() can't take a -var token. For N% opacity: color-mix(in srgb, colors.$text-muted-var N%, transparent)."
         );
     });
 });
