@@ -1,0 +1,87 @@
+import { type Cascade, createCascade, type ElementChain } from "./cssCascade";
+import { contrastRatio, parseColor, type Rgba, toHex } from "./cssColor";
+import { BUNDLE_COMPILE_TIMEOUT_MS, BUNDLE_THEMES, BUNDLES, compileScss, disposeScssCompiler } from "./scssCompiler";
+
+const SURFACES: { name: string; chain: ElementChain; background: string }[] = [
+    { name: "page", chain: [[":root"]], background: "--bs-body-bg" },
+    { name: "card", chain: [[".card"], [".bs5"], [":root"]], background: "background-color" },
+    { name: "dropdown menu", chain: [[".dropdown-menu"], [".bs5"], [":root"]], background: "background-color" },
+    {
+        name: "modal",
+        chain: [[".modal-content"], [".modal-dialog"], [".modal"], [".bs5"], [":root"]],
+        background: "background-color",
+    },
+    { name: "popover", chain: [[".popover"], [":root"]], background: "background-color" },
+];
+const TOOLTIP_CHAIN: ElementChain = [[".tooltip-inner"], [".tooltip"], [":root"]];
+const TEXT_TOKENS = [
+    { name: "emphasis", token: "--text-emphasis" },
+    { name: "regular", token: "--text-color" },
+    { name: "muted", token: "--text-muted" },
+];
+const NESTED_BACKGROUNDS = ["--panel-bg-1", "--panel-bg-2", "--panel-bg-3", "--well-bg"];
+const MIN_TEXT_CONTRAST = 4.5;
+const MAX_NESTED_CONTRAST = 2;
+
+afterAll(() => {
+    disposeScssCompiler();
+});
+
+describe.each(BUNDLE_THEMES)("Surface colours in %s", (theme) => {
+    let cascade: Cascade;
+
+    beforeAll(() => {
+        cascade = createCascade(compileScss(BUNDLES[theme]).css);
+    }, BUNDLE_COMPILE_TIMEOUT_MS);
+
+    it.each(SURFACES)("$name has text made for its background", ({ chain, background }) => {
+        const backgroundColor = parseColor(cascade.resolve(chain, background));
+        const problems = [
+            ...findTextProblems(cascade, chain, backgroundColor),
+            ...findNestedBackgroundProblems(cascade, chain, backgroundColor),
+        ];
+        expect(problems).toEqual([]);
+    });
+
+    it("tooltip text is readable", () => {
+        const text = parseColor(cascade.resolve(TOOLTIP_CHAIN, "color"));
+        const background = parseColor(cascade.resolve(TOOLTIP_CHAIN, "background-color"));
+        expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+    });
+});
+
+function findTextProblems(cascade: Cascade, chain: ElementChain, background: Rgba): string[] {
+    const texts = TEXT_TOKENS.map(({ name, token }) => ({
+        name,
+        ratio: contrastRatio(parseColor(cascade.resolve(chain, token)), background),
+    }));
+    const problems: string[] = [];
+    for (let index = 1; index < texts.length; index++) {
+        const stronger = texts[index - 1];
+        const weaker = texts[index];
+        if (stronger.ratio < weaker.ratio) {
+            problems.push(
+                `${stronger.name} ${formatRatio(stronger.ratio)} is lower than ${weaker.name} ${formatRatio(weaker.ratio)}`
+            );
+        }
+    }
+    const [strongest] = texts;
+    if (strongest.ratio < MIN_TEXT_CONTRAST) {
+        problems.push(`${strongest.name} ${formatRatio(strongest.ratio)} is below ${MIN_TEXT_CONTRAST}:1`);
+    }
+    return problems;
+}
+
+function findNestedBackgroundProblems(cascade: Cascade, chain: ElementChain, background: Rgba): string[] {
+    return NESTED_BACKGROUNDS.flatMap((token) => {
+        const color = parseColor(cascade.resolve(chain, token));
+        const ratio = contrastRatio(color, background);
+        return ratio > MAX_NESTED_CONTRAST
+            ? [`${token} ${toHex(color)} is ${formatRatio(ratio)} from the background, above ${MAX_NESTED_CONTRAST}:1`]
+            : [];
+    });
+}
+
+function formatRatio(ratio: number): string {
+    return `${ratio.toFixed(1)}:1`;
+}

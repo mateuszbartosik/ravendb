@@ -1123,7 +1123,7 @@ $accordion-button-active-icon: none !default;
 // scss-docs-start tooltip-variables
 $tooltip-font-size: $font-size-sm !default;
 $tooltip-max-width: 200px !default;
-$tooltip-color: $text-emphasis-var !default;
+$tooltip-color: $white !default;
 $tooltip-bg: $tooltip-bg-var !default;
 $tooltip-border-radius: var(--#{$prefix}border-radius) !default;
 $tooltip-opacity: 0.9 !default;
@@ -1152,10 +1152,10 @@ $form-feedback-tooltip-border-radius: $tooltip-border-radius !default;
 
 // scss-docs-start popover-variables
 $popover-font-size: $font-size-sm !default;
-$popover-bg: $tooltip-bg !default;
+$popover-bg: $panel-bg-1-var !default;
 $popover-max-width: 400px !default;
 $popover-border-width: var(--#{$prefix}border-width) !default;
-$popover-border-color: $popover-bg !default;
+$popover-border-color: $border-color-light-var !default;
 $popover-border-radius: var(--#{$prefix}border-radius-md) !default;
 $popover-inner-border-radius: calc(
     #{$popover-border-radius} - #{$popover-border-width}
@@ -1168,7 +1168,7 @@ $popover-header-color: $headings-color !default;
 $popover-header-padding-y: 0.5rem !default;
 $popover-header-padding-x: $spacer !default;
 
-$popover-body-color: color-contrast($popover-bg) !default;
+$popover-body-color: $text-color-var !default;
 $popover-body-padding-y: $gutter-sm !default;
 $popover-body-padding-x: $gutter-sm !default;
 

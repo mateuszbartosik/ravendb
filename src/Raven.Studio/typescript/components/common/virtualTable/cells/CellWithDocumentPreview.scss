@@ -14,9 +14,6 @@ $tip-size: 12px;
 
 .popover.document-preview-popover {
     --bs-popover-max-width: none;
-    --bs-popover-bg: #{colors.$panel-bg-1-var};
-    --bs-popover-border-color: #{colors.$border-color-light-var};
-    --bs-popover-arrow-border: #{colors.$border-color-light-var};
 
     width: $preview-width;
 
