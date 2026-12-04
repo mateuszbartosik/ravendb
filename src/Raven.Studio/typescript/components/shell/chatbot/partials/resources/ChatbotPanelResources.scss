@@ -27,7 +27,7 @@ $btn-default-dimension: 36px;
         border: 1px solid colors.$link-color-var;
         border-radius: $btn-default-dimension;
         transition: bs5variables.$transition-base;
-        color: colors.$white;
+        color: colors.$white-var;
 
         i {
             left: 0.75px;
@@ -134,13 +134,13 @@ $btn-default-dimension: 36px;
             &--primary {
                 border: 1px solid colors.$link-color-var;
                 background-color: colors.$primary-var;
-                color: colors.$white;
+                color: colors.$white-var;
             }
 
             &--cloud {
                 border: 1px solid lighten(colors.$brand-cloud, 15%);
                 background-color: colors.$brand-cloud;
-                color: colors.$black;
+                color: colors.$black-var;
             }
 
             &:hover {

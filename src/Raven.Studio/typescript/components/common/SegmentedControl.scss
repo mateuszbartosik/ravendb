@@ -91,12 +91,12 @@
 
                 .segmented-control-count {
                     background-color: colors.$secondary-var;
-                    color: colors.$white;
+                    color: colors.$white-var;
                 }
             }
         }
         .segmented-control-indicator {
-            background-color: colors.$white;
+            background-color: colors.$white-var;
         }
     }
 }

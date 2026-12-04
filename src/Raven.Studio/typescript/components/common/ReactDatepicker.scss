@@ -391,7 +391,7 @@
     ul.react-datepicker__time-list
     li.react-datepicker__time-list-item--selected:hover {
     background-color: colors.$primary-var;
-    color: colors.$white;
+    color: colors.$white-var;
 }
 
 .react-datepicker__time-container
@@ -495,7 +495,7 @@
 .react-datepicker__year-text--in-selecting-range:hover,
 .react-datepicker__year-text--in-range:hover {
     background-color: colors.$primary-var !important;
-    color: colors.$white !important;
+    color: colors.$white-var !important;
 }
 
 .react-datepicker__day--in-selecting-range:not(

@@ -170,7 +170,7 @@ $tip-size: 12px;
     border-radius: sizes.$border-radius-pill;
     font-size: sizes.$font-size-xs;
     font-weight: 600;
-    color: colors.$black;
+    color: colors.$black-var;
 
     @each $name, $color in colors.$flags-var {
         &.#{$name} {
