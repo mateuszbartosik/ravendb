@@ -1,6 +1,18 @@
+import path from "path";
 import { type Cascade, createCascade, type ElementChain } from "./cssCascade";
 import { contrastRatio, parseColor, type Rgba, toHex } from "./cssColor";
-import { BUNDLE_COMPILE_TIMEOUT_MS, BUNDLE_THEMES, BUNDLES, compileScss, disposeScssCompiler } from "./scssCompiler";
+import { collectDeclarations } from "./cssDeclarations";
+import {
+    BUNDLE_COMPILE_TIMEOUT_MS,
+    BUNDLE_THEMES,
+    BUNDLES,
+    compileScss,
+    disposeScssCompiler,
+    STYLESHEET_COMPILE_TIMEOUT_MS,
+} from "./scssCompiler";
+
+const VAR_TOKENS_FILE = path.join(__dirname, "varTokens.scss");
+const VAR_REFERENCE = /var\((--[\w-]+)/g;
 
 const SURFACES: { name: string; chain: ElementChain; background: string }[] = [
     { name: "page", chain: [[":root"]], background: "--bs-body-bg" },
@@ -22,6 +34,12 @@ const TEXT_TOKENS = [
 const NESTED_BACKGROUNDS = ["--panel-bg-1", "--panel-bg-2", "--panel-bg-3", "--well-bg"];
 const MIN_TEXT_CONTRAST = 4.5;
 const MAX_NESTED_CONTRAST = 2;
+
+let varTokenProperties: string[] = [];
+
+beforeAll(() => {
+    varTokenProperties = findVarTokenProperties();
+}, STYLESHEET_COMPILE_TIMEOUT_MS);
 
 afterAll(() => {
     disposeScssCompiler();
@@ -48,7 +66,26 @@ describe.each(BUNDLE_THEMES)("Surface colours in %s", (theme) => {
         const background = parseColor(cascade.resolve(TOOLTIP_CHAIN, "background-color"));
         expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
     });
+
+    it("sets every custom property a -var token names", () => {
+        expect(varTokenProperties.filter((property) => !isSetOnRoot(cascade, property))).toEqual([]);
+    });
 });
+
+function findVarTokenProperties(): string[] {
+    const values = collectDeclarations(compileScss(VAR_TOKENS_FILE)).map(({ value }) => value);
+    const properties = values.flatMap((value) => Array.from(value.matchAll(VAR_REFERENCE), ([, property]) => property));
+    return [...new Set(properties)];
+}
+
+function isSetOnRoot(cascade: Cascade, property: string): boolean {
+    try {
+        cascade.resolve([[":root"]], property);
+        return true;
+    } catch {
+        return false;
+    }
+}
 
 function findTextProblems(cascade: Cascade, chain: ElementChain, background: Rgba): string[] {
     const texts = TEXT_TOKENS.map(({ name, token }) => ({

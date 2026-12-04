@@ -63,6 +63,18 @@ $prefix: "bs-";
     @each $key, $value in $tokens {
         --token-#{$key}: #{$value};
     }
+
+    @each $key, $value in $palette {
+        --color-#{$key}: #{$value};
+    }
+
+    @each $key, $value in $task-colors {
+        --task-color-#{$key}: #{$value};
+    }
+
+    @each $key, $value in $flags {
+        --flag-#{$key}: #{$value};
+    }
 }
 
 .modal-content,

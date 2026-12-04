@@ -1,0 +1,17 @@
+@use "sass:meta";
+@use "sass:string";
+@use "Content/scss/colors";
+
+.var-tokens {
+    @each $name, $value in meta.module-variables("colors") {
+        @if string.slice($name, -4) == "-var" {
+            @if meta.type-of($value) == "map" {
+                @each $key, $token in $value {
+                    --#{$name}-#{$key}: #{$token};
+                }
+            } @else {
+                --#{$name}: #{$value};
+            }
+        }
+    }
+}
