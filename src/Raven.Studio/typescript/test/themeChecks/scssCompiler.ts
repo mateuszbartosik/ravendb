@@ -100,7 +100,7 @@ export function toStudioPath(file: string): string {
     return path.relative(STUDIO_DIR, file).split(path.sep).join("/");
 }
 
-function resolveImport(url: string, scssRoot: string | undefined): string {
+export function resolveImport(url: string, scssRoot?: string): string {
     if (url.startsWith("~")) {
         return path.join(NODE_MODULES_DIR, url.slice(1));
     }
