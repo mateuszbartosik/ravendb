@@ -14,7 +14,7 @@
     flex: 1 1 auto;
 
     &.is-invalid {
-        border-color: bs5variables.$form-invalid-border-color;
+        border-color: bs5variables.$form-invalid-border-color-var;
     }
 
     .react-select__placeholder {

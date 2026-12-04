@@ -22,11 +22,11 @@
         }
 
         &.active-sorting {
-            color: colors.$link-color;
+            color: colors.$link-color-var;
             opacity: 1;
 
             &:active {
-                color: colors.$link-color;
+                color: colors.$link-color-var;
             }
         }
     }
@@ -47,7 +47,7 @@
     }
 
     &.active-filtering {
-        color: colors.$link-color;
+        color: colors.$link-color-var;
         opacity: 1;
     }
 }

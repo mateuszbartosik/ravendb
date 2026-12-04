@@ -34,9 +34,9 @@
             margin-bottom: 0;
 
             .progress-bar {
-                background-color: colors.$progress-color;
+                background-color: colors.$progress-var;
                 &.completed {
-                    background-color: colors.$success;
+                    background-color: colors.$success-var;
                 }
             }
         }

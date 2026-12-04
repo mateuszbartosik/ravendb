@@ -18,7 +18,7 @@
         cursor: pointer;
         border-radius: sizes.$border-radius;
         font-size: 0.8125rem;
-        color: colors.$text-muted-color;
+        color: colors.$text-muted-var;
         position: relative;
         border: none;
         background: none;
@@ -41,15 +41,15 @@
 
         &:hover:not(.active) {
             background: rgba(colors.$gray-400, 0.08);
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
         }
 
         &.active {
             background: rgba(colors.$gray-400, 0.1);
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
 
             &::after {
-                background: colors.$text-emphasis-color;
+                background: colors.$text-emphasis-var;
             }
         }
     }

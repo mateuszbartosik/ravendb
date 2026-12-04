@@ -154,7 +154,7 @@ $row-bg-selection-preview: color-mix(in srgb, colors.$primary-var 8%, colors.$ro
                 opacity: 1;
                 &:before {
                     opacity: 1;
-                    color: colors.$link-color;
+                    color: colors.$link-color-var;
                 }
             }
 
@@ -162,7 +162,7 @@ $row-bg-selection-preview: color-mix(in srgb, colors.$primary-var 8%, colors.$ro
                 opacity: 1;
                 &:after {
                     opacity: 1;
-                    color: colors.$link-color;
+                    color: colors.$link-color-var;
                 }
             }
         }

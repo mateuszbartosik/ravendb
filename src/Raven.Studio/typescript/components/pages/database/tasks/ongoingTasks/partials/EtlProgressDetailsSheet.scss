@@ -43,7 +43,7 @@
             align-items: center;
             gap: sizes.$gutter-sm;
             padding: sizes.$gutter-xs 0;
-            border-bottom: 1px solid colors.$border-color-light;
+            border-bottom: 1px solid colors.$border-color-light-var;
 
             &:last-of-type {
                 border-bottom: none;
@@ -51,7 +51,7 @@
         }
 
         .detail-label {
-            color: colors.$text-muted-color;
+            color: colors.$text-muted-var;
         }
     }
 }

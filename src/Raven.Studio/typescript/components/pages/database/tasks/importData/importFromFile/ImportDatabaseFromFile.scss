@@ -146,16 +146,16 @@
         background: transparent;
         border: none;
         border-radius: sizes.$border-radius;
-        color: colors.$text-muted-color;
+        color: colors.$text-muted-var;
         text-align: left;
 
         &:hover {
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
         }
 
         &.active {
             background-color: colors.$panel-bg-2;
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
         }
     }
 

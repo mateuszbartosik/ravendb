@@ -47,7 +47,7 @@
     }
 
     .logo-container {
-        background-color: colors.$body-bg;
+        background-color: colors.$body-bg-var;
     }
 
     .eula-step {
@@ -121,13 +121,13 @@
             background-color: colors.$panel-bg-1-var;
 
             .nav-link {
-                color: colors.$text-emphasis-color;
+                color: colors.$text-emphasis-var;
                 font-size: sizes.$font-size-base;
                 text-align: center;
                 background-image: none !important;
 
                 &[aria-selected="false"] {
-                    color: colors.$text-muted-color;
+                    color: colors.$text-muted-var;
                     background-color: colors.$body-bg-var;
                     border-bottom: 1px solid colors.$border-color-light-var;
                 }
@@ -155,13 +155,13 @@
     background-color: var(--panel-bg-2);
 
     .nav-link {
-        color: colors.$text-emphasis-color;
+        color: colors.$text-emphasis-var;
         font-size: sizes.$font-size-base;
         text-align: center;
         background-image: none !important;
 
         &[aria-selected="false"] {
-            color: colors.$text-muted-color;
+            color: colors.$text-muted-var;
             background-color: var(--bs-body-bg);
             border-bottom: 1px solid var(--border-color-light);
         }

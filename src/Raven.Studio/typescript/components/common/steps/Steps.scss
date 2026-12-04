@@ -3,7 +3,7 @@
 
 $step-bullet-size: 30px;
 $step-icon-size: 22px;
-$active-color: colors.$primary;
+$active-color: colors.$primary-var;
 .steps {
     display: flex;
     align-items: center;
@@ -30,8 +30,8 @@ $active-color: colors.$primary;
             display: flex;
             align-items: center;
             justify-content: center;
-            background-color: colors.$border-color;
-            border: sizes.$border-width solid colors.$border-color;
+            background-color: colors.$border-color-var;
+            border: sizes.$border-width solid colors.$border-color-var;
             transform: scale(0.3);
             overflow: hidden;
 
@@ -49,7 +49,7 @@ $active-color: colors.$primary;
             }
 
             .bullet-icon-active {
-                color: colors.$text-emphasis-color;
+                color: colors.$text-emphasis-var;
                 transform: scale(0.3);
             }
             .bullet-icon-done {
@@ -71,18 +71,18 @@ $active-color: colors.$primary;
                 }
             }
             .steps-label {
-                color: colors.$text-emphasis-color;
+                color: colors.$text-emphasis-var;
             }
         }
 
         &.done {
             .steps-label {
-                color: colors.$text-muted-color;
+                color: colors.$text-muted-var;
             }
             .step-bullet {
                 transform: scale(0.61);
-                background-color: colors.$text-muted-color;
-                border-color: colors.$text-muted-color;
+                background-color: colors.$text-muted-var;
+                border-color: colors.$text-muted-var;
                 border-radius: 7px;
                 .bullet-icon-done {
                     opacity: 1;
@@ -99,17 +99,17 @@ $active-color: colors.$primary;
         &:hover:not(.active) {
             .steps-label {
                 transition: none;
-                color: colors.$text-emphasis-color;
+                color: colors.$text-emphasis-var;
             }
             .step-bullet {
-                background-color: colors.$text-emphasis-color;
+                background-color: colors.$text-emphasis-var;
             }
         }
     }
 
     .steps-spacer {
         flex-grow: 1;
-        border-bottom: sizes.$border-width solid colors.$border-color-light;
+        border-bottom: sizes.$border-width solid colors.$border-color-light-var;
         margin: 0 sizes.$gutter-xs;
     }
 }

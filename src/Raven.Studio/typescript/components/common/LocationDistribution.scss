@@ -73,11 +73,11 @@
         }
 
         .shard {
-            --icon-color: #{colors.$shard-color};
+            --icon-color: #{colors.$shard-var};
         }
 
         .node {
-            --icon-color: #{colors.$node-color};
+            --icon-color: #{colors.$node-var};
             font-weight: bold;
             font-size: 14px;
         }
@@ -93,14 +93,14 @@
             transition: none;
             box-shadow:
                 bs5variables.$box-shadow-sm,
-                0 0 20px 0 inset rgba(colors.$shard-color, 0.2);
+                0 0 20px 0 inset color-mix(in srgb, colors.$shard-var 20%, transparent);
         }
 
         &.active {
-            border-color: rgba(colors.$node-color, 0.4);
+            border-color: color-mix(in srgb, colors.$node-var 40%, transparent);
             box-shadow:
                 bs5variables.$box-shadow-sm,
-                0 0 12px 0 inset rgba(colors.$node-color, 0.1);
+                0 0 12px 0 inset color-mix(in srgb, colors.$node-var 10%, transparent);
         }
 
         .clickable-progress {
@@ -131,7 +131,7 @@
 
             .progress-circle.cursor-pointer {
                 .state-indicator {
-                    box-shadow: 0 0 0 3px rgba(colors.$progress-color, 0.35);
+                    box-shadow: 0 0 0 3px color-mix(in srgb, colors.$progress-var 35%, transparent);
                 }
             }
         }

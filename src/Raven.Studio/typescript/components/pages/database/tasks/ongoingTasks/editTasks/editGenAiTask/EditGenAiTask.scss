@@ -21,7 +21,7 @@
         justify-content: end;
 
         .footer-content {
-            border-top: 1px solid colors.$border-color-light;
+            border-top: 1px solid colors.$border-color-light-var;
             padding: sizes.$gutter-sm sizes.$gutter;
         }
     }
@@ -58,7 +58,7 @@
 
         .playground-line {
             height: 1px;
-            border-top: 1px dashed colors.$border-color-light;
+            border-top: 1px dashed colors.$border-color-light-var;
             margin: 0 sizes.$gutter-xs;
             flex-grow: 1;
         }

@@ -13,7 +13,7 @@
     padding: sizes.$gutter-xs sizes.$gutter-sm;
     border-radius: sizes.$border-radius;
     background-color: var(--panel-bg-2);
-    box-shadow: 0px -3px 0px -1px colors.$progress-color;
+    box-shadow: 0px -3px 0px -1px colors.$progress-var;
     transition: opacity 0.3s ease;
 
     &.hidden {

@@ -17,7 +17,7 @@
         }
 
         & + .prop-summary-item {
-            border-top: sizes.$border-width solid colors.$border-color-light;
+            border-top: sizes.$border-width solid colors.$border-color-light-var;
         }
     }
 }

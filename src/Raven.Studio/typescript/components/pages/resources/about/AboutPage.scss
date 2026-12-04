@@ -92,7 +92,7 @@
                 top: 0;
                 background-color: colors.$panel-bg-1-var;
                 z-index: 1;
-                box-shadow: 0 sizes.$border-width 0 colors.$border-color-light;
+                box-shadow: 0 sizes.$border-width 0 colors.$border-color-light-var;
 
                 th {
                     padding: sizes.$gutter-sm sizes.$gutter-xxs;

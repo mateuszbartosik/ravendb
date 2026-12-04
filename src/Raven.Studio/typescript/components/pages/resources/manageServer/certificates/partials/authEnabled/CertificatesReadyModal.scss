@@ -6,11 +6,11 @@
     // utility classes in the markup; only stateful styling lives here.
     .access-tab-container {
         .nav-link {
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
             background-image: none !important;
 
             &[aria-selected="false"] {
-                color: colors.$text-muted-color;
+                color: colors.$text-muted-var;
                 background-color: colors.$body-bg-var;
             }
 
@@ -28,11 +28,11 @@
         background-color: var(--panel-bg-2);
 
         .nav-link {
-            color: colors.$text-emphasis-color;
+            color: colors.$text-emphasis-var;
             background-image: none !important;
 
             &[aria-selected="false"] {
-                color: colors.$text-muted-color;
+                color: colors.$text-muted-var;
                 background-color: var(--bs-body-bg);
                 border-bottom: 1px solid var(--border-color-light);
             }
