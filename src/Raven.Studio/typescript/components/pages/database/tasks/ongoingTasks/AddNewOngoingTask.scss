@@ -29,9 +29,7 @@
 .add-new-ongoing-task-sidebar {
     width: 250px;
     min-width: 0;
-    height: fit-content;
-    background: colors.$panel-bg-1;
-    border-radius: sizes.$border-radius;
+    align-self: flex-start;
 
     @media (max-width: #{sizes.$screen-sm-max}) {
         display: none;

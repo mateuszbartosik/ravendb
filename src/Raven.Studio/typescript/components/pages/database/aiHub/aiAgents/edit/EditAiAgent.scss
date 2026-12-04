@@ -2,14 +2,6 @@
 @use "Content/scss/sizes";
 
 .edit-ai-agent {
-    .trimming-advanced {
-        .accordion-button {
-            border-radius: sizes.$gutter-sm !important;
-            padding: sizes.$gutter-sm !important;
-            background-color: colors.$panel-bg-2 !important;
-        }
-    }
-
     .parameters-cards {
         .parameter-summary {
             min-width: 0;
