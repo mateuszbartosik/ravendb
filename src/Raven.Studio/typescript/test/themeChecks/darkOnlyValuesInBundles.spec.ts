@@ -1,5 +1,5 @@
 import { createDarkOnlyValuesCheck, type DarkOnlyValuesCheck } from "./darkOnlyValues";
-import { BUNDLE_COMPILE_TIMEOUT_MS, BUNDLES, disposeScssCompiler, THEMES } from "./scssCompiler";
+import { BUNDLE_COMPILE_TIMEOUT_MS, disposeScssCompiler, THEMES } from "./scssCompiler";
 
 let check: DarkOnlyValuesCheck;
 
@@ -16,7 +16,7 @@ describe("Dark-only values in the theme bundles", () => {
     it.each(THEMES)(
         "bs5-styles-%s.scss follows its theme",
         (theme) => {
-            check.expectToFollowTheme(BUNDLES[theme], [theme]);
+            check.expectBundleToFollowTheme(theme);
         },
         BUNDLE_COMPILE_TIMEOUT_MS
     );

@@ -29,6 +29,7 @@ type SourceMap = NonNullable<sass.CompileResult["sourceMap"]>;
 export interface CompiledCss {
     css: string;
     sourceMap: SourceMap;
+    loadedUrls: URL[];
     file: string;
 }
 
@@ -37,7 +38,7 @@ export interface ThemedScssRoots {
     remove(): void;
 }
 
-const SCSS_DIR = path.join(STUDIO_DIR, "wwwroot", "Content", "scss");
+export const SCSS_DIR = path.join(STUDIO_DIR, "wwwroot", "Content", "scss");
 const NODE_MODULES_DIR = path.join(STUDIO_DIR, "node_modules");
 const THEME_DEFAULT = '$theme: "default" !default;';
 const SCSS_URL_PREFIX = "Content/scss/";
@@ -77,7 +78,7 @@ export function createThemedScssRoots(scssDir = SCSS_DIR): ThemedScssRoots {
 
 export function compileScss(file: string, scssRoot?: string): CompiledCss {
     compiler ??= sass.initCompiler();
-    const { css, sourceMap } = compiler.compile(file, {
+    const { css, sourceMap, loadedUrls } = compiler.compile(file, {
         style: "expanded",
         sourceMap: true,
         quietDeps: true,
@@ -88,7 +89,7 @@ export function compileScss(file: string, scssRoot?: string): CompiledCss {
     if (!sourceMap) {
         throw new Error(`Sass returned no source map for ${file}`);
     }
-    return { css, sourceMap, file };
+    return { css, sourceMap, loadedUrls, file };
 }
 
 export function disposeScssCompiler(): void {
