@@ -61,7 +61,7 @@ export default function AddNewOngoingTask({ queryParams }: ReactQueryParamsProps
                 </div>
             </div>
             <div className="add-new-ongoing-task-layout d-flex gap-4 mt-2">
-                <div className="add-new-ongoing-task-sidebar card flex-shrink-0 p-3">
+                <div className="add-new-ongoing-task-sidebar card flex-shrink-0 p-3 d-none d-lg-flex">
                     <TaskSearchInput searchText={searchText} setSearchText={setSearchText} className="mb-3" />
                     <TaskCategoryFilter
                         categories={allCategories}
