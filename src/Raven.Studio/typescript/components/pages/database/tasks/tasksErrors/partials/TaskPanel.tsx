@@ -237,7 +237,7 @@ function NestedTaskPanelDetails({
 
     if (!taskHasTransformations(rest.category)) {
         return (
-            <Card className="bg-black p-3">
+            <Card className="well p-3">
                 <NestedTaskPanelDetailsTable
                     width={width}
                     itemErrors={itemErrors}
@@ -250,7 +250,7 @@ function NestedTaskPanelDetails({
     }
 
     return (
-        <Card className="bg-black p-3">
+        <Card className="well p-3">
             <div className="d-flex w-100 gap-2 align-items-center">
                 <span className="h4 mb-0">{transformationName}</span>
                 <div className="flex-grow">

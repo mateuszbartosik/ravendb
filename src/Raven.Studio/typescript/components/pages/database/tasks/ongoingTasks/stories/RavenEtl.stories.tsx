@@ -21,8 +21,14 @@ interface RavenEtlProps {
     customizeTask: (x: OngoingTaskRavenEtlListView) => void;
     emptyScript: boolean;
     runtimeError: boolean;
+    hasTaskErrors: boolean;
     loadError: boolean;
     databaseType: "sharded" | "cluster" | "singleNode";
+}
+
+function ravenEtlTaskErrors() {
+    const stubErrors = TasksStubs.taskErrors().find((x) => x.EtlType === "Raven");
+    return [{ ...stubErrors, TaskName: `${TasksStubs.getRavenEtl().TaskName}/T1` }];
 }
 
 export const Default: StoryObj<RavenEtlProps> = {
@@ -50,7 +56,7 @@ export const Default: StoryObj<RavenEtlProps> = {
         } else {
             tasksService.withGetTasks(mockedValue);
         }
-        tasksService.withTaskErrors([]);
+        tasksService.withTaskErrors(args.hasTaskErrors ? ravenEtlTaskErrors() : []);
         tasksService.withEtlStats([]);
         mockEtlProgress(tasksService, args.completed, args.disabled, args.emptyScript);
 
@@ -60,6 +66,7 @@ export const Default: StoryObj<RavenEtlProps> = {
         completed: true,
         disabled: false,
         runtimeError: false,
+        hasTaskErrors: false,
         loadError: false,
         emptyScript: false,
         customizeTask: undefined,
@@ -103,6 +110,14 @@ export const RuntimeError: StoryObj<RavenEtlProps> = {
     args: {
         ...Default.args,
         runtimeError: true,
+    },
+};
+
+export const TaskErrors: StoryObj<RavenEtlProps> = {
+    ...Default,
+    args: {
+        ...Default.args,
+        hasTaskErrors: true,
     },
 };
 

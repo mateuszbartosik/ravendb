@@ -148,7 +148,7 @@ function TasksErrorsPageBody({
 
     return (
         <div className="d-flex flex-column flex-grow-1 min-h-0 mt-3">
-            <div className="border-1 align-items-center d-flex w-100 bg-dark border-secondary border p-1 my-2 rounded flex-shrink-0">
+            <div className="border-1 align-items-center d-flex w-100 panel-bg-1 text-emphasis border-secondary border p-1 my-2 rounded flex-shrink-0">
                 <Icon icon="tasks" />
                 <span className="flex-grow">
                     <b>{tasksWithErrors.length ?? 0}</b> {tasksWithErrors.length === 1 ? "task" : "tasks"} with errors

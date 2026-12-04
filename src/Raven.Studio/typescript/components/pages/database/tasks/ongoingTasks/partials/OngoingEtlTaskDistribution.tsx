@@ -429,7 +429,7 @@ function EtlErrorCountCell({ hasError, errorCount, taskHealth, goToTaskErrors }:
             <strong>
                 <a
                     href={goToTaskErrors}
-                    className="d-flex text-decoration-none text-white align-items-center gap-1 no-decor"
+                    className="d-flex text-decoration-none text-emphasis align-items-center gap-1 no-decor"
                 >
                     <Icon icon="warning" color="danger" margin="m-0" />
                     {errorCount > 0 && <b>{errorCount}</b>}
