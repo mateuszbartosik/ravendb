@@ -32,11 +32,11 @@ $translate-hover-x: 100%;
 
 $variants: (
     AI: (
-        border-color: map-get(colors.$task-colors, "ai"),
+        border-color: map-get(colors.$task-colors-var, "ai"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "ai"), 0.3) 0%,
-                rgba(map-get(colors.$task-colors, "ai"), 0.2) 33%,
+                color-mix(in srgb, map-get(colors.$task-colors-var, "ai") 30%, transparent) 0%,
+                color-mix(in srgb, map-get(colors.$task-colors-var, "ai") 20%, transparent) 33%,
                 rgba(123, 81, 255, 0.1) 66%,
                 rgba(123, 81, 255, 0) 91.78%
             ),
@@ -44,59 +44,59 @@ $variants: (
         before-hover-transform: translateX($translate-hover-x),
     ),
     Replication: (
-        border-color: map-get(colors.$task-colors, "replication"),
+        border-color: map-get(colors.$task-colors-var, "replication"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "replication"), 0.35) 1.5%,
-                rgba(map-get(colors.$task-colors, "replication"), 0) 91.78%
+                color-mix(in srgb, map-get(colors.$task-colors-var, "replication") 35%, transparent) 1.5%,
+                transparent 91.78%
             ),
         before-transform: translateX($translate-before-hover-x),
         before-hover-transform: translateX($translate-hover-x),
-        icon-color: map-get(colors.$task-colors, "replication"),
+        icon-color: map-get(colors.$task-colors-var, "replication"),
     ),
     Backup: (
-        border-color: map-get(colors.$task-colors, "backups"),
+        border-color: map-get(colors.$task-colors-var, "backups"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "backups"), 0.35) 1.5%,
-                rgba(map-get(colors.$task-colors, "backups"), 0) 91.78%
+                color-mix(in srgb, map-get(colors.$task-colors-var, "backups") 35%, transparent) 1.5%,
+                transparent 91.78%
             ),
         before-transform: translateX($translate-before-hover-x),
         before-hover-transform: translateX($translate-hover-x),
-        icon-color: map-get(colors.$task-colors, "backups"),
+        icon-color: map-get(colors.$task-colors-var, "backups"),
     ),
     Subscription: (
-        border-color: map-get(colors.$task-colors, "subscriptions"),
+        border-color: map-get(colors.$task-colors-var, "subscriptions"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "subscriptions"), 0.35) 1.5%,
-                rgba(map-get(colors.$task-colors, "subscriptions"), 0) 91.78%
+                color-mix(in srgb, map-get(colors.$task-colors-var, "subscriptions") 35%, transparent) 1.5%,
+                transparent 91.78%
             ),
         before-transform: translateX($translate-before-hover-x),
         before-hover-transform: translateX($translate-hover-x),
-        icon-color: map-get(colors.$task-colors, "subscriptions"),
+        icon-color: map-get(colors.$task-colors-var, "subscriptions"),
     ),
     ETL: (
-        border-color: map-get(colors.$task-colors, "etl"),
+        border-color: map-get(colors.$task-colors-var, "etl"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "etl"), 0.35) 1.5%,
-                rgba(map-get(colors.$task-colors, "etl"), 0) 91.78%
+                color-mix(in srgb, map-get(colors.$task-colors-var, "etl") 35%, transparent) 1.5%,
+                transparent 91.78%
             ),
         before-transform: translateX($translate-before-hover-x),
         before-hover-transform: translateX($translate-hover-x),
-        icon-color: map-get(colors.$task-colors, "etl"),
+        icon-color: map-get(colors.$task-colors-var, "etl"),
     ),
     Sink: (
-        border-color: map-get(colors.$task-colors, "sink"),
+        border-color: map-get(colors.$task-colors-var, "sink"),
         before-gradient: linear-gradient(
                 102deg,
-                rgba(map-get(colors.$task-colors, "sink"), 0.35) 1.5%,
-                rgba(map-get(colors.$task-colors, "sink"), 0) 91.78%
+                color-mix(in srgb, map-get(colors.$task-colors-var, "sink") 35%, transparent) 1.5%,
+                transparent 91.78%
             ),
         before-transform: translateX($translate-before-hover-x),
         before-hover-transform: translateX($translate-hover-x),
-        icon-color: map-get(colors.$task-colors, "sink"),
+        icon-color: map-get(colors.$task-colors-var, "sink"),
     ),
 );
 

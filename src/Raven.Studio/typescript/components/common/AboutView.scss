@@ -168,17 +168,17 @@
         gap: 0.625rem;
         &.community {
             &:before {
-                background-color: colors.$color-3-3;
+                background-color: colors.$color-3-3-var;
             }
         }
         &.professional {
             &:before {
-                background-color: colors.$color-4-2;
+                background-color: colors.$color-4-2-var;
             }
         }
         &.enterprise {
             &:before {
-                background-color: colors.$color-5;
+                background-color: colors.$color-5-var;
             }
         }
         &.enterprise-ai {

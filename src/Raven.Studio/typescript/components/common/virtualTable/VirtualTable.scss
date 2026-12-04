@@ -284,7 +284,7 @@ $row-bg-selection-preview: color-mix(in srgb, colors.$primary-var 8%, colors.$ro
                     margin: 0 !important;
                 }
 
-                @each $name, $color in colors.$flags {
+                @each $name, $color in colors.$flags-var {
                     .#{$name} {
                         color: $color;
                     }

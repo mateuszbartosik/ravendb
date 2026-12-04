@@ -16,19 +16,19 @@
     .support-advantages {
         & > div {
             &:nth-child(1) {
-                color: colors.$color-3-1;
+                color: colors.$color-3-1-var;
             }
             &:nth-child(2) {
-                color: colors.$color-3-2;
+                color: colors.$color-3-2-var;
             }
             &:nth-child(3) {
-                color: colors.$color-3-3;
+                color: colors.$color-3-3-var;
             }
             &:nth-child(4) {
-                color: colors.$color-4;
+                color: colors.$color-4-var;
             }
             &:nth-child(5) {
-                color: colors.$color-4-1;
+                color: colors.$color-4-1-var;
             }
         }
     }

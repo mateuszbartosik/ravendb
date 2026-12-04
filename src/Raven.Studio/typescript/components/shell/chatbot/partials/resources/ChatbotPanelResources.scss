@@ -127,7 +127,8 @@ $btn-default-dimension: 36px;
                 animation: 6s rotate linear infinite;
                 background:
                     linear-gradient(colors.$panel-header-bg-var, colors.$panel-header-bg-var) padding-box,
-                    linear-gradient(var(--angle), colors.$color-5-1, colors.$color-1-2, colors.$color-2-1) border-box;
+                    linear-gradient(var(--angle), colors.$color-5-1-var, colors.$color-1-2-var, colors.$color-2-1-var)
+                        border-box;
             }
 
             &--primary {

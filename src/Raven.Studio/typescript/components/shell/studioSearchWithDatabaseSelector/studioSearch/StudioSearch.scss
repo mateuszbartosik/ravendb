@@ -155,13 +155,13 @@
                 padding: 0 0 sizes.$gutter-xs 0 !important;
                 color: colors.$text-emphasis-var !important;
                 font-weight: bs5variables.$font-weight-bold !important;
-                @include make-icon-color(document, colors.$color-4, colors.$color-4);
-                @include make-icon-color(documents, colors.$color-4, colors.$color-4);
-                @include make-icon-color(revisions, colors.$color-3-1, colors.$color-3-1);
-                @include make-icon-color(index, colors.$color-4-3, colors.$color-4-3);
-                @include make-icon-color(tasks, colors.$color-5-3, colors.$color-5-3);
-                @include make-icon-color(settings, colors.$color-2-1, colors.$color-2-1);
-                @include make-icon-color(stats, colors.$color-3, colors.$color-3);
+                @include make-icon-color(document, colors.$color-4-var, colors.$color-4-var);
+                @include make-icon-color(documents, colors.$color-4-var, colors.$color-4-var);
+                @include make-icon-color(revisions, colors.$color-3-1-var, colors.$color-3-1-var);
+                @include make-icon-color(index, colors.$color-4-3-var, colors.$color-4-3-var);
+                @include make-icon-color(tasks, colors.$color-5-3-var, colors.$color-5-3-var);
+                @include make-icon-color(settings, colors.$color-2-1-var, colors.$color-2-1-var);
+                @include make-icon-color(stats, colors.$color-3-var, colors.$color-3-var);
 
                 .icon-ai::before {
                     background: colors.$ai-gradient;
@@ -220,28 +220,28 @@
             }
         }
 
-        @include make-icon-color(cluster, colors.$color-5-1, colors.$color-5-1);
-        @include make-icon-color(client-configuration, colors.$color-5-2, colors.$color-5-2);
-        @include make-icon-color(studio-configuration, colors.$color-5-3, colors.$color-5-3);
-        @include make-icon-color(server-settings, colors.$color-1, colors.$color-1);
-        @include make-icon-color(administrator-js-console, colors.$color-1-1, colors.$color-1-1);
-        @include make-icon-color(certificate, colors.$color-1-2, colors.$color-1-2);
-        @include make-icon-color(server-wide-tasks, colors.$color-1-3, colors.$color-1-3);
-        @include make-icon-color(server-wide-custom-analyzers, colors.$color-2, colors.$color-2);
-        @include make-icon-color(server-wide-custom-sorters, colors.$color-2-1, colors.$color-2-1);
-        @include make-icon-color(admin-logs, colors.$color-2-2, colors.$color-2-2);
-        @include make-icon-color(traffic-watch, colors.$color-2-3, colors.$color-2-3);
-        @include make-icon-color(gather-debug-information, colors.$color-3, colors.$color-3);
-        @include make-icon-color(system-storage, colors.$color-3-1, colors.$color-3-1);
-        @include make-icon-color(manage-server-io-test, colors.$color-3-2, colors.$color-3-2);
-        @include make-icon-color(stack-traces, colors.$color-3-3, colors.$color-3-3);
-        @include make-icon-color(manage-server-running-queries, colors.$color-4, colors.$color-4);
-        @include make-icon-color(debug-advanced, colors.$color-4-1, colors.$color-4-1);
-        @include make-icon-color(resources, colors.$color-4-1, colors.$color-4-1);
-        @include make-icon-color(cluster-dashboard, colors.$color-4-2, colors.$color-4-2);
-        @include make-icon-color(manage-server, colors.$color-4-3, colors.$color-4-3);
-        @include make-icon-color(info, colors.$color-5, colors.$color-5);
-        @include make-icon-color(sparkles, colors.$color-2, colors.$color-2);
+        @include make-icon-color(cluster, colors.$color-5-1-var, colors.$color-5-1-var);
+        @include make-icon-color(client-configuration, colors.$color-5-2-var, colors.$color-5-2-var);
+        @include make-icon-color(studio-configuration, colors.$color-5-3-var, colors.$color-5-3-var);
+        @include make-icon-color(server-settings, colors.$color-1-var, colors.$color-1-var);
+        @include make-icon-color(administrator-js-console, colors.$color-1-1-var, colors.$color-1-1-var);
+        @include make-icon-color(certificate, colors.$color-1-2-var, colors.$color-1-2-var);
+        @include make-icon-color(server-wide-tasks, colors.$color-1-3-var, colors.$color-1-3-var);
+        @include make-icon-color(server-wide-custom-analyzers, colors.$color-2-var, colors.$color-2-var);
+        @include make-icon-color(server-wide-custom-sorters, colors.$color-2-1-var, colors.$color-2-1-var);
+        @include make-icon-color(admin-logs, colors.$color-2-2-var, colors.$color-2-2-var);
+        @include make-icon-color(traffic-watch, colors.$color-2-3-var, colors.$color-2-3-var);
+        @include make-icon-color(gather-debug-information, colors.$color-3-var, colors.$color-3-var);
+        @include make-icon-color(system-storage, colors.$color-3-1-var, colors.$color-3-1-var);
+        @include make-icon-color(manage-server-io-test, colors.$color-3-2-var, colors.$color-3-2-var);
+        @include make-icon-color(stack-traces, colors.$color-3-3-var, colors.$color-3-3-var);
+        @include make-icon-color(manage-server-running-queries, colors.$color-4-var, colors.$color-4-var);
+        @include make-icon-color(debug-advanced, colors.$color-4-1-var, colors.$color-4-1-var);
+        @include make-icon-color(resources, colors.$color-4-1-var, colors.$color-4-1-var);
+        @include make-icon-color(cluster-dashboard, colors.$color-4-2-var, colors.$color-4-2-var);
+        @include make-icon-color(manage-server, colors.$color-4-3-var, colors.$color-4-3-var);
+        @include make-icon-color(info, colors.$color-5-var, colors.$color-5-var);
+        @include make-icon-color(sparkles, colors.$color-2-var, colors.$color-2-var);
     }
 
     &__legend-col {

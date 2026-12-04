@@ -1,5 +1,4 @@
-﻿@use "sass:color";
-@use "Content/scss/colors";
+﻿@use "Content/scss/colors";
 @use "Content/scss/sizes";
 
 .change-vector-popover {
@@ -119,9 +118,9 @@
         }
     }
 
-    @each $name, $color in colors.$task-colors {
+    @each $name, $color in colors.$task-colors-var {
         .#{$name} {
-            background-color: color.scale($color, $alpha: -90%);
+            background-color: color-mix(in srgb, $color 10%, transparent);
             color: colors.$text-emphasis-var;
 
             i {
@@ -129,7 +128,7 @@
             }
 
             &:hover {
-                background-color: color.scale($color, $alpha: -10%);
+                background-color: color-mix(in srgb, $color 90%, transparent);
                 i {
                     color: colors.$text-emphasis-var;
                 }

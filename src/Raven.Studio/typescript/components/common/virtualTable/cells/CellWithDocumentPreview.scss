@@ -172,7 +172,7 @@ $tip-size: 12px;
     font-weight: 600;
     color: colors.$black;
 
-    @each $name, $color in colors.$flags {
+    @each $name, $color in colors.$flags-var {
         &.#{$name} {
             background-color: $color;
         }

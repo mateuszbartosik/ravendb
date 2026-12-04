@@ -6,7 +6,7 @@ $translate-before-hover-x: 0;
 $translate-hover-x: 100%;
 
 @function variant-gradient($color) {
-    @return linear-gradient(102deg, rgba($color, 0.35) 1.5%, rgba($color, 0) 91.78%);
+    @return linear-gradient(102deg, color-mix(in srgb, $color 35%, transparent) 1.5%, transparent 91.78%);
 }
 
 @mixin navigation-card-base {

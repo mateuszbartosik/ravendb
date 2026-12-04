@@ -245,14 +245,14 @@ $pre-bg: colors.$well-bg-var;
     .ace_invalid.ace_deprecated {
         text-decoration: underline;
         font-style: italic;
-        color: colors.$color-4-2;
+        color: colors.$color-4-2-var;
     }
 
     .ace_fold {
         width: 24px !important;
         height: 24px !important;
         margin-top: 0 !important;
-        background: colors.$color-5 !important;
+        background: colors.$color-5-var !important;
         border: none !important;
         border-radius: 20px !important;
         cursor: pointer !important;
