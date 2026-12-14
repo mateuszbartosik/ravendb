@@ -412,7 +412,7 @@ function TableDisplaySettingsSheet({
             </ViewSheet.Body>
             <ViewSheet.Footer>
                 <div className="d-flex justify-content-between w-100">
-                    <Button variant="outline" title="Reset to default" onClick={handleReset}>
+                    <Button variant="text" title="Reset to default" onClick={handleReset}>
                         <Icon icon="reset" />
                         Reset to default
                     </Button>
