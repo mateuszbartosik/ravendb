@@ -1,6 +1,6 @@
 import path from "path";
 import { type Cascade, createCascade, type ElementChain } from "./cssCascade";
-import { contrastRatio, parseColor, type Rgba, toHex } from "./cssColor";
+import { COLOR_PATTERN, contrastRatio, parseColor, type Rgba, toHex } from "./cssColor";
 import { collectDeclarations } from "./cssDeclarations";
 import {
     BUNDLE_COMPILE_TIMEOUT_MS,
@@ -28,6 +28,20 @@ const SURFACES: { name: string; chain: ElementChain; background: string }[] = [
     },
     { name: "popover", chain: POPOVER_CHAIN, background: "background-color" },
 ];
+const SELECT_FIELD_CHAIN: ElementChain = [[".react-select__control"], [".react-select-container"], [".bs5"], [":root"]];
+const PAGE_CHAIN: ElementChain = [[".bs5"], [":root"]];
+const TEXT_CONTEXTS = [
+    { name: "page", chain: PAGE_CHAIN },
+    { name: "card", chain: CARD_CHAIN },
+];
+const TEXT_UTILITIES = [
+    { utility: ".text-body", token: "--text-color" },
+    { utility: ".link-muted", token: "--text-muted" },
+];
+const TEXT_BUTTON: ElementChain = [[".btn", ".btn-text"]];
+const INPUT_ADDON_CHAIN: ElementChain = [[".input-group-text"], [".input-group"]];
+const INPUT_ADDON_PROPERTIES = ["color", "background-color"];
+const ROW_BACKGROUNDS = ["--row-bg", "--row-even-bg"];
 const FLOATING_SURFACES = [
     { name: "tooltip", chain: TOOLTIP_CHAIN },
     { name: "popover", chain: POPOVER_CHAIN },
@@ -68,6 +82,44 @@ describe.each(BUNDLE_THEMES)("Surface colours in %s", (theme) => {
             ...findNestedBackgroundProblems(cascade, chain, backgroundColor),
         ];
         expect(problems).toEqual([]);
+    });
+
+    it("select field has text made for the field", () => {
+        const field = parseColor(cascade.resolve(SELECT_FIELD_CHAIN, "--input-bg"));
+        expect(findTextProblems(cascade, SELECT_FIELD_CHAIN, field)).toEqual([]);
+    });
+
+    it.each(SURFACES)("table rows on $name have text made for them", ({ chain }) => {
+        const problems = ROW_BACKGROUNDS.flatMap((token) =>
+            findTextProblems(cascade, chain, parseColor(cascade.resolve(chain, token))).map(
+                (problem) => `${token}: ${problem}`
+            )
+        );
+        expect(problems).toEqual([]);
+    });
+
+    it.each(TEXT_CONTEXTS)("text utilities on the $name use its text colours", ({ chain }) => {
+        const mismatches = TEXT_UTILITIES.flatMap(({ utility, token }) => {
+            const color = toHex(parseColor(cascade.resolve([[utility], ...chain], "color")));
+            const expected = toHex(parseColor(cascade.resolve(chain, token)));
+            return color === expected ? [] : [`${utility} is ${color}, ${token} is ${expected}`];
+        });
+        expect(mismatches).toEqual([]);
+    });
+
+    it.each(TEXT_CONTEXTS)("text button focus ring on the $name uses its text colour", ({ chain }) => {
+        const ring = cascade.resolve([...TEXT_BUTTON, ...chain], "--bs-btn-focus-box-shadow");
+        const [ringColor = ring] = ring.match(COLOR_PATTERN) ?? [];
+        const textColor = toHex(parseColor(cascade.resolve(chain, "--text-color")));
+        expect(toHex({ ...parseColor(ringColor), a: 1 })).toBe(textColor);
+    });
+
+    it("input add-on looks the same on the page as in a card", () => {
+        const describeAddOn = (chain: ElementChain) =>
+            INPUT_ADDON_PROPERTIES.map((property) =>
+                toHex(parseColor(cascade.resolve([...INPUT_ADDON_CHAIN, ...chain], property)))
+            );
+        expect(describeAddOn(PAGE_CHAIN)).toEqual(describeAddOn(CARD_CHAIN));
     });
 
     it("tooltip text is readable", () => {

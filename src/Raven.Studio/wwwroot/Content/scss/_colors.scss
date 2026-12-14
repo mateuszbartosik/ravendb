@@ -98,6 +98,8 @@ $hover-filter: brightness(1.2) saturate(1.1);
 
 $row-bg: $body-bg;
 $row-even-bg: $gray-900;
+$base-row-bg: $row-bg;
+$base-row-even-bg: $row-even-bg;
 $token-string: $color-3-1;
 $token-number: $color-2-1;
 $token-boolean: $color-3-3;
@@ -164,8 +166,10 @@ $twofactor: #5537c4;
 
     $hover-filter: brightness(1.03) saturate(1.3);
 
-    $row-bg: $body-bg;
-    $row-even-bg: $gray-900;
+    $row-bg: $white;
+    $row-even-bg: $gray-100;
+    $base-row-bg: $body-bg;
+    $base-row-even-bg: $gray-900;
 
     $token-string: $color-3-1;
     $token-number: $color-2-1;
@@ -270,6 +274,8 @@ $twofactor: #5537c4;
 
     $row-bg: $white;
     $row-even-bg: $gray-100;
+    $base-row-bg: $row-bg;
+    $base-row-even-bg: $row-even-bg;
 
     $developer: darken(#c7ff6b, 33%);
 }
@@ -363,6 +369,8 @@ $twofactor: #5537c4;
 
     $row-bg: $well-bg;
     $row-even-bg: $gray-900;
+    $base-row-bg: $row-bg;
+    $base-row-even-bg: $row-even-bg;
 }
 
 $table-bg-scale: 30% !default;

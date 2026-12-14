@@ -778,6 +778,21 @@ $filtering-input-bg: $toggle-bg !default;
     color: colors.$text-muted-var !important;
 }
 
+.text-body {
+    color: colors.$text-color-var !important;
+}
+
+.link-muted {
+    color: colors.$text-muted-var !important;
+    text-decoration-color: colors.$text-muted-var !important;
+
+    &:hover,
+    &:focus {
+        color: colors.$text-color-var !important;
+        text-decoration-color: colors.$text-color-var !important;
+    }
+}
+
 .tokens-usage-progress-bar {
     background-color: colors.$gray-700-var;
 

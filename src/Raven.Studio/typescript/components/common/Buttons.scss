@@ -24,7 +24,7 @@
     --#{$prefix}btn-disabled-color: #{$text-muted-var};
     --#{$prefix}btn-disabled-bg: transparent;
     --#{$prefix}btn-disabled-border-color: transparent;
-    --#{$prefix}btn-focus-shadow-rgb: var(--#{$prefix}body-color-rgb);
+    --#{$prefix}btn-focus-box-shadow: 0 0 0 #{$btn-focus-width} color-mix(in srgb, #{$text-color-var} 50%, transparent);
 }
 
 .rounded-group {
