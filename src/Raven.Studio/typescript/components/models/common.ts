@@ -56,6 +56,7 @@ import { Placement } from "@popperjs/core";
 
 export interface InputItem<T extends string | number = string> {
     label: string;
+    title?: string;
     value: T;
     count?: number;
     limit?: InputItemLimit;

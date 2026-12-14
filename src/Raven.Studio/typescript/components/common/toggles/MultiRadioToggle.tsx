@@ -55,6 +55,8 @@ function Item<T extends string | number = string>({ id, inputItem, selectedItem,
                     id={id}
                     type="radio"
                     name={id}
+                    title={inputItem.title}
+                    aria-label={inputItem.title}
                     checked={inputItem.value === selectedItem}
                     onChange={() => setSelectedItem(inputItem.value)}
                 />

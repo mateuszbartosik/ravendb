@@ -9,10 +9,32 @@ import classNames from "classnames";
 import { useAppUrls } from "hooks/useAppUrls";
 import { useNewOngoingTasks } from "components/pages/database/tasks/shared/shared";
 import { Checkbox } from "components/common/Checkbox";
-import { RadioToggleWithIcon } from "components/common/toggles/RadioToggle";
+import { MultiRadioToggle } from "components/common/toggles/MultiRadioToggle";
+import { InputItem } from "components/models/common";
 import { AddNewOngoingTaskAboutView } from "components/pages/database/tasks/ongoingTasks/partials/AddNewOngoingTaskAboutView";
-import { AddTaskCardList, TaskCardCategory } from "components/pages/database/tasks/shared/AddTaskCardList";
+import {
+    AddTaskCardList,
+    TaskCardCategory,
+    TaskCardDisplayMode,
+} from "components/pages/database/tasks/shared/AddTaskCardList";
 import { useTaskCardDisplayMode } from "components/pages/database/tasks/shared/useTaskCardDisplayMode";
+
+const DISPLAY_MODE_ITEMS: InputItem<TaskCardDisplayMode>[] = [
+    {
+        label: "",
+        title: "Expanded",
+        value: "expanded",
+        badgeColor: "secondary",
+        icon: <Icon icon="list" margin="m-0" />,
+    },
+    {
+        label: "",
+        title: "Compact",
+        value: "compact",
+        badgeColor: "secondary",
+        icon: <Icon icon="grid-3x2" margin="m-0" />,
+    },
+];
 
 interface AddNewOngoingTaskQueryParams {
     isAiOnly: boolean;
@@ -50,12 +72,10 @@ export default function AddNewOngoingTask({ queryParams }: ReactQueryParamsProps
                     marginBottom={4}
                 />
                 <div className="d-flex align-items-center gap-3">
-                    <RadioToggleWithIcon
-                        name="task-display-mode"
-                        leftItem={{ label: "", value: "expanded", iconName: "list" }}
-                        rightItem={{ label: "", value: "compact", iconName: "grid-3x2" }}
-                        selectedValue={displayMode}
-                        setSelectedValue={(val) => setDisplayMode(val)}
+                    <MultiRadioToggle<TaskCardDisplayMode>
+                        inputItems={DISPLAY_MODE_ITEMS}
+                        selectedItem={displayMode}
+                        setSelectedItem={setDisplayMode}
                     />
                     <AddNewOngoingTaskAboutView />
                 </div>
