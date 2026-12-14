@@ -192,7 +192,10 @@ function LicenseTable(props: LicenseTableProps) {
                                                     </a>
                                                 ) : (
                                                     <div
-                                                        className={classNames("fw-bold text-light", section.className)}
+                                                        className={classNames(
+                                                            "fw-bold text-emphasis",
+                                                            section.className
+                                                        )}
                                                     >
                                                         {section.name}
                                                     </div>
