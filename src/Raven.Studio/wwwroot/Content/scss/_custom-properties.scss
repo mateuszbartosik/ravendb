@@ -60,7 +60,7 @@ $prefix: "bs-";
         --zindex-#{$key}: #{$value};
     }
 
-    @each $key, $value in $tokens {
+    @each $key, $value in $base-tokens {
         --token-#{$key}: #{$value};
     }
 
@@ -103,6 +103,13 @@ $prefix: "bs-";
 
     --row-bg: #{$row-bg};
     --row-even-bg: #{$row-even-bg};
+
+    --link-color: #{$card-link-color};
+    --#{$prefix}link-color: #{$card-link-color};
+
+    @each $key, $value in $tokens {
+        --token-#{$key}: #{$value};
+    }
 
     color: var(--text-color);
 }

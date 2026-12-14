@@ -241,16 +241,16 @@ $row-bg-selection-preview: color-mix(in srgb, colors.$primary-var 8%, colors.$ro
                 }
 
                 .value-string {
-                    color: colors.$token-string;
+                    color: var(--token-string);
                 }
 
                 .value-object,
                 .value-number {
-                    color: colors.$token-number;
+                    color: var(--token-number);
                 }
 
                 .value-boolean {
-                    color: colors.$token-boolean;
+                    color: var(--token-boolean);
                 }
 
                 .value-object {

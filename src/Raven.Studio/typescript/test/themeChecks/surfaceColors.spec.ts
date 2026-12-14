@@ -42,6 +42,8 @@ const TEXT_BUTTON: ElementChain = [[".btn", ".btn-text"]];
 const INPUT_ADDON_CHAIN: ElementChain = [[".input-group-text"], [".input-group"]];
 const INPUT_ADDON_PROPERTIES = ["color", "background-color"];
 const ROW_BACKGROUNDS = ["--row-bg", "--row-even-bg"];
+const TABLE_VALUE_COLORS = ["--token-string", "--token-number", "--token-boolean"];
+const LINK_COLORS = ["--link-color", "--bs-link-color"];
 const FLOATING_SURFACES = [
     { name: "tooltip", chain: TOOLTIP_CHAIN },
     { name: "popover", chain: POPOVER_CHAIN },
@@ -96,6 +98,14 @@ describe.each(BUNDLE_THEMES)("Surface colours in %s", (theme) => {
             )
         );
         expect(problems).toEqual([]);
+    });
+
+    it.each(TEXT_CONTEXTS)("table values on the $name read on its rows", ({ chain }) => {
+        expect(findColorsBelowTextContrast(cascade, chain, TABLE_VALUE_COLORS, ROW_BACKGROUNDS)).toEqual([]);
+    });
+
+    it("links in a card read on the card's rows", () => {
+        expect(findColorsBelowTextContrast(cascade, CARD_CHAIN, LINK_COLORS, ROW_BACKGROUNDS)).toEqual([]);
     });
 
     it.each(TEXT_CONTEXTS)("text utilities on the $name use its text colours", ({ chain }) => {
@@ -180,6 +190,23 @@ function findTextProblems(cascade: Cascade, chain: ElementChain, background: Rgb
         problems.push(`${strongest.name} ${formatRatio(strongest.ratio)} is below ${MIN_TEXT_CONTRAST}:1`);
     }
     return problems;
+}
+
+function findColorsBelowTextContrast(
+    cascade: Cascade,
+    chain: ElementChain,
+    colorTokens: string[],
+    backgroundTokens: string[]
+): string[] {
+    return colorTokens.flatMap((colorToken) => {
+        const color = parseColor(cascade.resolve(chain, colorToken));
+        return backgroundTokens.flatMap((backgroundToken) => {
+            const ratio = contrastRatio(color, parseColor(cascade.resolve(chain, backgroundToken)));
+            return ratio < MIN_TEXT_CONTRAST
+                ? [`${colorToken} ${toHex(color)} on ${backgroundToken} is ${formatRatio(ratio)}`]
+                : [];
+        });
+    });
 }
 
 function findNestedBackgroundProblems(cascade: Cascade, chain: ElementChain, background: Rgba): string[] {

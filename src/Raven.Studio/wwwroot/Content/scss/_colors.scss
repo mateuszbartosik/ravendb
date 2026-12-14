@@ -92,6 +92,7 @@ $light: $gray-100;
 $dark: $gray-900;
 
 $link-color: #c072ee;
+$link-color-on-light: #8418c4;
 $shadow-color: $black;
 
 $hover-filter: brightness(1.2) saturate(1.1);
@@ -267,7 +268,7 @@ $twofactor: #5537c4;
     $input-bg: #f2f3f7;
     $tooltip-bg: $white;
 
-    $link-color: #c072ee;
+    $link-color: $link-color-on-light;
     $shadow-color: $gray-600;
 
     $hover-filter: brightness(1.03) saturate(1.4);
@@ -363,7 +364,7 @@ $twofactor: #5537c4;
     $light: $gray-100;
     $dark: $gray-900;
 
-    $link-color: $primary;
+    $link-color: #ea729c;
 
     $hover-filter: brightness(1.2) saturate(1.1);
 
@@ -589,6 +590,29 @@ $tokens: (
     "deleted": $color-1,
     "important": $color-2-2,
 ) !default;
+
+$tokens-on-light: (
+    "string": #1a6431,
+    "number": #89440f,
+    "boolean": #175e6d,
+    "operator": #7e4a0c,
+    "keyword": #744191,
+    "deleted": #ae091d,
+    "important": #67540b,
+);
+
+$base-tokens: $tokens;
+$card-link-color: $link-color;
+
+@if $theme == "light" {
+    $tokens: $tokens-on-light;
+    $base-tokens: $tokens-on-light;
+}
+
+@if $theme == "blue" {
+    $tokens: $tokens-on-light;
+    $card-link-color: $link-color-on-light;
+}
 
 $flags: (
     "attachments": $color-3-1,
