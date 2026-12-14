@@ -3,7 +3,7 @@ import Popover, { PopoverProps } from "react-bootstrap/Popover";
 import Overlay, { OverlayProps } from "react-bootstrap/Overlay";
 import { Placement, PopperRef } from "react-bootstrap/types";
 import classNames from "classnames";
-import { OVERLAY_MOTION_CLASS_NAME, withTopLeftPositioning } from "components/common/overlayMotion";
+import { OVERLAY_MOTION_CLASS_NAME, withOverlayPositioning } from "components/common/overlayMotion";
 import useUniqueId from "components/hooks/useUniqueId";
 
 const SHOW_DELAY_IN_MS = 180;
@@ -171,7 +171,7 @@ export function PopoverWithHover(props: PopoverWithHoverProps) {
             placement={placement}
             flip
             {...overlayProps}
-            popperConfig={withTopLeftPositioning(overlayProps?.popperConfig)}
+            popperConfig={withOverlayPositioning(overlayProps?.popperConfig)}
         >
             {({ style: overlayStyle, popper, ...props }) => (
                 <Popover

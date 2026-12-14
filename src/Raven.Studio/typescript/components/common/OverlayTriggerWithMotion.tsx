@@ -1,5 +1,5 @@
 import classNames from "classnames";
-import { OVERLAY_MOTION_CLASS_NAME, withTopLeftPositioning } from "components/common/overlayMotion";
+import { OVERLAY_MOTION_CLASS_NAME, withOverlayPositioning } from "components/common/overlayMotion";
 import { cloneElement, isValidElement, ReactElement } from "react";
 import { OverlayChildren, OverlayInjectedProps } from "react-bootstrap/Overlay";
 // eslint-disable-next-line no-restricted-imports
@@ -7,7 +7,7 @@ import OverlayTrigger, { OverlayTriggerProps } from "react-bootstrap/OverlayTrig
 
 export default function OverlayTriggerWithMotion({ overlay, popperConfig, ...props }: OverlayTriggerProps) {
     return (
-        <OverlayTrigger {...props} overlay={withMotion(overlay)} popperConfig={withTopLeftPositioning(popperConfig)} />
+        <OverlayTrigger {...props} overlay={withMotion(overlay)} popperConfig={withOverlayPositioning(popperConfig)} />
     );
 }
 
