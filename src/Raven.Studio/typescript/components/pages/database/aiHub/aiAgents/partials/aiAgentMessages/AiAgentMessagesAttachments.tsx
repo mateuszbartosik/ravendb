@@ -38,7 +38,7 @@ export function AiAgentMessagesAttachments({ attachments, documentId }: AiAgentM
             {attachments.map((attachment) => (
                 <Button
                     key={attachment.name}
-                    className="border border-secondary rounded-1 hstack gap-1 well small"
+                    className="attachment-chip border border-secondary rounded-1 hstack gap-1 well small"
                     style={{
                         padding: "1px 4px",
                     }}
@@ -47,12 +47,7 @@ export function AiAgentMessagesAttachments({ attachments, documentId }: AiAgentM
                     title="Download attachment"
                     variant="secondary"
                 >
-                    <Icon
-                        icon={chatAiAgentAttachmentsUtils.getIcon(attachment.contentType)}
-                        color="primary"
-                        margin="m-0"
-                        size="xs"
-                    />
+                    <Icon icon={chatAiAgentAttachmentsUtils.getIcon(attachment.contentType)} margin="m-0" size="xs" />
                     <span>{attachment.name}</span>
                 </Button>
             ))}

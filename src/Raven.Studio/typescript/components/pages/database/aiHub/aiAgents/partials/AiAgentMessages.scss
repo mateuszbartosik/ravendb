@@ -46,6 +46,18 @@
         z-index: 1;
     }
 
+    .attachment-chip {
+        --bs-btn-color: #{colors.$text-emphasis-var};
+
+        > i {
+            color: colors.$primary-var;
+        }
+
+        &:is(:hover, :focus-visible, :active) > i {
+            color: inherit;
+        }
+    }
+
     .sub-agent-transcript {
         .accordion-item {
             &:has(.accordion-collapse) {
