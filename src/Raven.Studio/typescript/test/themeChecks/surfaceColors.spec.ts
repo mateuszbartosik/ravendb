@@ -14,18 +14,24 @@ import {
 const VAR_TOKENS_FILE = path.join(__dirname, "varTokens.scss");
 const VAR_REFERENCE = /var\((--[\w-]+)/g;
 
+const CARD_CHAIN: ElementChain = [[".card"], [".bs5"], [":root"]];
+const POPOVER_CHAIN: ElementChain = [[".popover"], [":root"]];
+const TOOLTIP_CHAIN: ElementChain = [[".tooltip-inner"], [".tooltip"], [":root"]];
 const SURFACES: { name: string; chain: ElementChain; background: string }[] = [
     { name: "page", chain: [[":root"]], background: "--bs-body-bg" },
-    { name: "card", chain: [[".card"], [".bs5"], [":root"]], background: "background-color" },
+    { name: "card", chain: CARD_CHAIN, background: "background-color" },
     { name: "dropdown menu", chain: [[".dropdown-menu"], [".bs5"], [":root"]], background: "background-color" },
     {
         name: "modal",
         chain: [[".modal-content"], [".modal-dialog"], [".modal"], [".bs5"], [":root"]],
         background: "background-color",
     },
-    { name: "popover", chain: [[".popover"], [":root"]], background: "background-color" },
+    { name: "popover", chain: POPOVER_CHAIN, background: "background-color" },
 ];
-const TOOLTIP_CHAIN: ElementChain = [[".tooltip-inner"], [".tooltip"], [":root"]];
+const FLOATING_SURFACES = [
+    { name: "tooltip", chain: TOOLTIP_CHAIN },
+    { name: "popover", chain: POPOVER_CHAIN },
+];
 const TEXT_TOKENS = [
     { name: "emphasis", token: "--text-emphasis" },
     { name: "regular", token: "--text-color" },
@@ -34,6 +40,9 @@ const TEXT_TOKENS = [
 const NESTED_BACKGROUNDS = ["--panel-bg-1", "--panel-bg-2", "--panel-bg-3", "--well-bg"];
 const MIN_TEXT_CONTRAST = 4.5;
 const MAX_NESTED_CONTRAST = 2;
+const MIN_POPOVER_EDGE_CONTRAST = 1.5;
+const BLACK = parseColor("#000000");
+const WHITE = parseColor("#ffffff");
 
 let varTokenProperties: string[] = [];
 
@@ -65,6 +74,18 @@ describe.each(BUNDLE_THEMES)("Surface colours in %s", (theme) => {
         const text = parseColor(cascade.resolve(TOOLTIP_CHAIN, "color"));
         const background = parseColor(cascade.resolve(TOOLTIP_CHAIN, "background-color"));
         expect(contrastRatio(text, background)).toBeGreaterThanOrEqual(MIN_TEXT_CONTRAST);
+    });
+
+    it.each(FLOATING_SURFACES)("$name is light or dark like the cards", ({ chain }) => {
+        const card = parseColor(cascade.resolve(CARD_CHAIN, "background-color"));
+        const surface = parseColor(cascade.resolve(chain, "background-color"));
+        expect(lightness(surface)).toBe(lightness(card));
+    });
+
+    it("popover border stands out from its background", () => {
+        const background = parseColor(cascade.resolve(POPOVER_CHAIN, "background-color"));
+        const border = parseColor(cascade.resolve(POPOVER_CHAIN, "--bs-popover-border-color"));
+        expect(contrastRatio(border, background)).toBeGreaterThanOrEqual(MIN_POPOVER_EDGE_CONTRAST);
     });
 
     it("sets every custom property a -var token names", () => {
@@ -117,6 +138,10 @@ function findNestedBackgroundProblems(cascade: Cascade, chain: ElementChain, bac
             ? [`${token} ${toHex(color)} is ${formatRatio(ratio)} from the background, above ${MAX_NESTED_CONTRAST}:1`]
             : [];
     });
+}
+
+function lightness(color: Rgba): "light" | "dark" {
+    return contrastRatio(color, BLACK) > contrastRatio(color, WHITE) ? "light" : "dark";
 }
 
 function formatRatio(ratio: number): string {
